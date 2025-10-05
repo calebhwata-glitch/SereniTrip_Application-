@@ -1,0 +1,42 @@
+[
+  {
+    "type": "weather",
+    "severity": "high",
+    "description": "Severe wind warning (gusts up to 90 km/h)",
+    "lat": 50.0647,
+    "lng": 19.945,
+    "source": "Meteoalarm"
+  },
+  {
+    "type": "flood",
+    "severity": "medium",
+    "description": "Vistula River high water level; avoid riverside paths",
+    "lat": 50.055,
+    "lng": 19.96,
+    "source": "Local Authority"
+  },
+  {
+    "type": "air",
+    "severity": "medium",
+    "description": "Air quality moderate; sensitive groups caution",
+    "lat": 46.4983,
+    "lng": 11.3548,
+    "source": "AirNow (demo)"
+  },
+  {
+    "type": "incident",
+    "severity": "high",
+    "description": "Road incident: partial closure near ring road",
+    "lat": 46.503,
+    "lng": 11.359,
+    "source": "Traffic (demo)"
+  },
+  {
+    "type": "protest",
+    "severity": "low",
+    "description": "Planned peaceful gathering at main square 17:00",
+    "lat": 50.0615,
+    "lng": 19.937,
+    "source": "City Events"
+  }
+]

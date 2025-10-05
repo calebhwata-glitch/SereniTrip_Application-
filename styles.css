@@ -1,0 +1,26 @@
+*{box-sizing:border-box}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial;background:#0b1220;color:#e6eef7;margin:0}
+.app-header{padding:24px 16px;text-align:center;background:linear-gradient(135deg,#0ea5e9,#6366f1);}
+h1{margin:0;font-size:32px} .tagline{margin-top:6px;opacity:.9}
+.tabs{display:flex;gap:8px;justify-content:center;background:#0f172a;padding:8px;position:sticky;top:0;z-index:5;border-bottom:1px solid #1f2a44}
+.tab{background:#0b1220;border:1px solid #24324e;color:#cfe6ff;padding:8px 12px;border-radius:999px;cursor:pointer}
+.tab.active{background:#0ea5e9;border-color:#0ea5e9;color:#07121f}
+main{max-width:960px;margin:16px auto;padding:0 16px}
+.tab-panel{display:none;padding:8px 0} .tab-panel.active{display:block}
+.card{background:#0f1b31;border:1px solid #1f2a44;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(3,8,20,.35)}
+label{display:block;margin-bottom:8px;font-weight:600}
+input,select,textarea,button{width:100%;padding:10px;border-radius:12px;border:1px solid #24324e;background:#0b1220;color:#d9e8ff}
+button{cursor:pointer}
+.results{margin-top:12px;padding:12px;background:#0b162b;border:1px dashed #28406f;border-radius:12px}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:780px){.grid2{grid-template-columns:1fr 1fr}}
+.timer{font-size:28px;margin-top:8px}
+.muted{opacity:.7;margin-top:6px}
+.check li{margin:8px 0}
+.illus{width:100%;height:auto;background:#091225;border:1px solid #1f2a44;border-radius:16px;padding:16px}
+.app-footer{padding:24px;text-align:center;opacity:.7}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0ea5e9;color:#07121f;
+padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.meter{margin-top:8px;border:1px solid #24324e;border-radius:10px;padding:8px;background:#0b1220}
+.statusbar{position:fixed;right:12px;bottom:12px;font-size:12px;opacity:.7}
+#map { height: 60vh; width: 100%; }

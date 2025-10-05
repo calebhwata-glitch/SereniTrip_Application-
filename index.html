@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Leaflet (OpenStreetMap) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SereniTrip – Calm, Green, Present</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0ea5e9"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="app-header">
+  <h1>SereniTrip</h1>
+  <p class="tagline">Calm • Sustainable • Inclusive</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="plan">Plan</button>
+  <button class="tab" data-tab="bliss">Bliss Mode</button>
+  <button class="tab" data-tab="kiosk">Layover Kiosk</button>
+  <button class="tab" data-tab="impact">Impact</button>
+</nav>
+
+<main>
+  <!-- Plan -->
+  <section id="plan" class="tab-panel active">
+    <h2>Eco-Journey Planner</h2>
+    <div class="card">
+      <label>From
+        <input id="from" placeholder="e.g., Kraków"/>
+      </label>
+      <label>To
+        <input id="to" placeholder="e.g., Rzeszów"/>
+      </label>
+      <label>Mode
+        <select id="mode">
+          <option value="train">Train</option>
+          <option value="bus">Bus</option>
+          <option value="bike">Bike</option>
+          <option value="walk">Walk</option>
+          <option value="flight">Flight</option>
+        </select>
+      </label>
+      <button id="calc">Calculate CO₂ & Suggestions</button>
+    </div>
+    <div id="plan-results" class="results"></div>
+  </section>
+
+  <!-- Bliss -->
+  <section id="bliss" class="tab-panel">
+    <h2>Offline Bliss Mode</h2>
+    <div class="card">
+      <p>Download a simple, offline guide and practice presence.</p>
+      <button id="download-guide">Save Mindful Guide Offline</button>
+    </div>
+
+    <div class="card">
+      <h3>Stress Signals</h3>
+      <div class="grid2">
+        <div>
+          <button id="simulate-stress">Simulate Stress (Noise ↑)</button>
+          <button id="simulate-calm" style="margin-top:8px">Simulate Calm (Noise ↓)</button>
+        </div>
+        <div>
+          <button id="enable-mic">Enable Mic  </button>#code will be used later 
+          <div id="mic-level" class="meter" aria-label="Noise level meter">Noise: --</div>
+        </div>
+      </div>
+      <small class="muted">Demo: These buttons simulate how local signals (noise, phone usage, heart rate) can trigger calm suggestions.</small>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Mindful Walk</h3>
+        <ol>
+          <li>Walk slowly for 5 minutes.</li>
+          <li>Notice sounds, textures, and smells.</li>
+          <li>Pause. Breathe in 4 • hold 4 • out 6.</li>
+        </ol>
+        <button id="start-breath">Start Breathing Timer (60s)</button>
+        <div id="breath-timer" class="timer">00:00</div>
+      </div>
+      <div class="card">
+        <h3>Journal Prompt</h3>
+        <p>What surprised you today? What felt calm?</p>
+        <textarea id="journal" rows="6" placeholder="Write here (saved locally)…"></textarea>
+        <button id="save-journal">Save</button>
+        <div id="journal-status" class="muted"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kiosk -->
+  <section id="kiosk" class="tab-panel">
+    <h2>Layover Assistant (Multilingual)</h2>
+    <div class="card">
+      <label>Language
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="pl">Polski</option>
+          <option value="uk">Українська</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+        </select>
+      </label>
+      <label>Question
+        <input id="q" placeholder="e.g., How to get to Gate A12?"/>
+      </label>
+      <button id="ask">Ask</button>
+    </div>
+    <div id="kiosk-ans" class="results"></div>
+    <!-- Safety Map (added inline, layout unchanged) -->
+    <div class="card" id="safety-card">
+      <h3>Safety Map (beta)</h3>
+      <div class="grid2">
+        <div>
+          <label>Search place
+            <input id="place" placeholder="e.g., Bolzano or Kraków"/>
+          </label>
+          <button id="search-place">Locate</button>
+        </div>
+        <div>
+          <button id="enable-location">Use My Location</button>
+          <button id="refresh-alerts" style="margin-top:8px">Refresh Alerts</button>
+        </div>
+      </div>
+      <div class="filters" style="margin-top:8px">
+        <label><input type="checkbox" class="flt" value="weather" checked/> Weather</label>
+        <label><input type="checkbox" class="flt" value="flood" checked/> Flood</label>
+        <label><input type="checkbox" class="flt" value="air" checked/> Air</label>
+        <label><input type="checkbox" class="flt" value="incident" checked/> Incident</label>
+        <label><input type="checkbox" class="flt" value="protest" checked/> Protest</label>
+      </div>
+      <div id="map" aria-label="Safety map with hazard markers"
+           style="height:380px;border:1px solid #1f2a44;border-radius:16px;background:#0b162b;margin-top:8px"></div>
+      <div id="safety-feed" class="results"></div>
+    </div>
+
+    <div class="card">
+      <h3>Accessibility</h3>
+      <ul>
+        <li>Text-to-Speech & Speech-to-Text (mocked)</li>
+        <li>High-contrast mode</li>
+        <li>Step-free route suggestions (demo copy)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section id="impact" class="tab-panel">
+    <h2>Impact & SMART Goals</h2>
+    <div class="card">
+      <ul class="check">
+        <li><strong>Specific:</strong> Multi-modal planner + CO₂ calculator + offline bliss + multilingual kiosk.</li>
+        <li><strong>Measurable:</strong> −25% CO₂ per trip; −30% screen time; ≥4.3/5 CSAT at kiosks.</li>
+        <li><strong>Achievable:</strong> Uses open data & simple offline caching; kiosk as web tablet now.</li>
+        <li><strong>Relevant:</strong> Aligns with safer, sustainable, calm travel.</li>
+        <li><strong>Time-bound:</strong> 3-week closed beta, 3-month city/terminal pilot.</li>
+      </ul>
+    </div>
+    <div class="grid2">
+      <img src="assets/images/eco.svg" alt="Eco icon" class="illus"/>
+      <img src="assets/images/bliss.svg" alt="Bliss icon" class="illus"/>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="app-footer">
+  <small>v0.2 • Built for HackYeah Travel • Works offline • © Team SereniTrip</small>
+</footer>
+
+<!-- Leaflet (OpenStreetMap) -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin=""
+/>
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
+
+<!-- Tiny shim so existing google.maps.* calls keep working, now backed by Leaflet -->
+<script>
+(function(){
+  if (window.google && window.google.maps) return;          // already present
+  if (!window.L || !L.map) { console.warn("Leaflet missing"); return; }
+  window.google = { maps: {} };
+
+  function Map(el, opts){
+    this._m = L.map(el, { zoomControl: true });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(this._m);
+    if (opts?.center) this.setCenter(opts.center);
+    if (typeof opts?.zoom === 'number') this.setZoom(opts.zoom);
+  }
+  Map.prototype.setCenter = function(latlng){
+    this._m.setView([latlng.lat, latlng.lng], this._m.getZoom(), { animate:true });
+  };
+  Map.prototype.setZoom = function(z){ this._m.setZoom(z, { animate:true }); };
+  Map.prototype.getZoom = function(){ return this._m.getZoom(); };
+
+  function Marker(opts){
+    this._m  = opts.map ? opts.map._m : null;
+    this._mk = L.marker([opts.position.lat, opts.position.lng]);
+    if (this._m) this._mk.addTo(this._m);
+    if (opts.title) this._mk.bindTooltip(String(opts.title));
+  }
+  Marker.prototype.setMap = function(map){
+    if (map === null){ if (this._m) this._m.removeLayer(this._mk); this._m = null; return; }
+    this._m = map._m; this._mk.addTo(this._m);
+  };
+
+  function InfoWindow(opts){ this._content=(opts&&opts.content)||''; this._p=L.popup(); }
+  InfoWindow.prototype.open = function({anchor, map}){
+    const m = map ? map._m : (anchor ? anchor._m : null);
+    const ll = anchor ? anchor._mk.getLatLng() : (m ? m.getCenter() : null);
+    if (!m || !ll) return;
+    this._p.setContent(this._content).setLatLng(ll).openOn(m);
+  };
+
+  window.google.maps = { Map, Marker, InfoWindow };
+})();
+</script>
+
+<!-- Leaflet (OpenStreetMap) -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin=""
+/>
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
+
+<!-- Tiny shim so existing google.maps.* calls keep working, now backed by Leaflet -->
+<script>
+(function(){
+  if (window.google && window.google.maps) return;          // already present
+  if (!window.L || !L.map) { console.warn("Leaflet missing"); return; }
+  window.google = { maps: {} };
+
+  function Map(el, opts){
+    this._m = L.map(el, { zoomControl: true });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(this._m);
+    if (opts?.center) this.setCenter(opts.center);
+    if (typeof opts?.zoom === 'number') this.setZoom(opts.zoom);
+  }
+  Map.prototype.setCenter = function(latlng){
+    this._m.setView([latlng.lat, latlng.lng], this._m.getZoom(), { animate:true });
+  };
+  Map.prototype.setZoom = function(z){ this._m.setZoom(z, { animate:true }); };
+  Map.prototype.getZoom = function(){ return this._m.getZoom(); };
+
+  function Marker(opts){
+    this._m  = opts.map ? opts.map._m : null;
+    this._mk = L.marker([opts.position.lat, opts.position.lng]);
+    if (this._m) this._mk.addTo(this._m);
+    if (opts.title) this._mk.bindTooltip(String(opts.title));
+  }
+  Marker.prototype.setMap = function(map){
+    if (map === null){ if (this._m) this._m.removeLayer(this._mk); this._m = null; return; }
+    this._m = map._m; this._mk.addTo(this._m);
+  };
+
+  function InfoWindow(opts){ this._content=(opts&&opts.content)||''; this._p=L.popup(); }
+  InfoWindow.prototype.open = function({anchor, map}){
+    const m = map ? map._m : (anchor ? anchor._m : null);
+    const ll = anchor ? anchor._mk.getLatLng() : (m ? m.getCenter() : null);
+    if (!m || !ll) return;
+    this._p.setContent(this._content).setLatLng(ll).openOn(m);
+  };
+
+  window.google.maps = { Map, Marker, InfoWindow };
+})();
+</script>
+
+<!-- Your app code (unchanged) -->
+<script src="app.js"></script>
+</body>
+</html>
+
+
